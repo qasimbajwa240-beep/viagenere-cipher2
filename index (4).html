@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigenère Cipher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Vigenère Cipher</h1>
+<p>Information Security project by Qasim Ali, Roll No 25021598-250, University of Gujrat</p>
+
+<label for="text">Text</label>
+<textarea id="text" rows="4">Attack at dawn</textarea>
+<label for="key">Key (letters only)</label>
+<input id="key" value="LEMON">
+<button type="button" id="enc">Encrypt</button>
+<button type="button" id="dec">Decrypt</button>
+<output id="out">Result will appear here</output>
+
+<h2>Step by step</h2>
+<div style="overflow-x:auto"><pre id="steps">Press Encrypt or Decrypt to see each letter.</pre></div>
+
+<h2>How it works</h2>
+<p>It is a polyalphabetic substitution cipher. Each key letter gives a shift (A=0 … Z=25), and the key repeats along the message.</p>
+<p>Encrypt: C = (P + K) mod 26<br>Decrypt: P = (C − K) mod 26</p>
+
+<h2>Limitations</h2>
+<ul><li>A short key repeats, which leaves patterns.</li><li>The key must be shared secretly.</li><li>It is not secure for modern use.</li></ul>
+
+<h2>Attacks</h2>
+<ul><li><b>Kasiski examination:</b> distances between repeated groups suggest the key length.</li><li><b>Index of coincidence:</b> estimates the key length statistically.</li><li><b>Frequency analysis:</b> once the length is known, each column is a Caesar cipher.</li></ul>
+
+<h3>Try it: find the key length</h3>
+<p>Paste a long ciphertext (200+ letters) in the Text box, then press the button. A value near 0.067 suggests English-like columns. Multiples of the key length also score high.</p>
+<button type="button" id="ioc">Analyse ciphertext</button>
+<pre id="iocOut"></pre>
+
+<h2>Countermeasures</h2>
+<ul><li>Use a long, random key.</li><li>A truly random key as long as the message, used once, gives a one-time pad.</li><li>For real data, use AES.</li></ul>
+
+<h2>Real-life applications</h2>
+<ul><li>Historical secret messages, including a variant used with a cipher disk by the Confederacy in the American Civil War.</li><li>Teaching cryptography and cryptanalysis.</li></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
